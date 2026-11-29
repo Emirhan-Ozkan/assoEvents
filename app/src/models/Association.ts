@@ -6,7 +6,7 @@ import { title } from 'node:process';
 
 // Structure "association"
 const assoSchema = new mongoose.Schema({
-    identite: {type : String, required : true},
+    nom: {type : String, required : true},
     description: {type : String, required : true},
     contact: {type : String, required : true},
     logo: {type : Image},

@@ -1,12 +1,17 @@
 import { Router } from 'express'; 
 import { listerUtilisateurs, trouverUtilisateurParId, showUsers, createUser } from '../controllers/utilisateurController.js';
-import { validateForm } from '../validators/utilisateurValidators.js'
+import { validateForm } from '../validators/utilisateurValidators.js';
+import { getSignupPage, getCreateAssoPage, getLoginPage } from '../views/views.js';
 
 const router = Router();
 router.get('/utilisateurs', listerUtilisateurs);
 router.get('/utilisateurs/:id', trouverUtilisateurParId);
 router.get('/html', showUsers);
 router.post('/utilisateurs', validateForm, createUser);
+
+router.get('/signup', getSignupPage);
+router.get('/createAsso', getCreateAssoPage);
+router.get('/login', getLoginPage);
 
 /* LISTE DES ROUTES ET EVENTUELS FONCTIONS A REALISER
 
@@ -15,9 +20,7 @@ router.post('/utilisateurs', validateForm, createUser);
 
 CRUD USERS
 CREATE
-router.get('/signup', getSignupPage);
 router.post('/signup', createUser);
-router.get('/login', getLoginPage);
 router.post('/login', login);
 
 READ
@@ -33,7 +36,6 @@ router.delete('/user/:id', deleteUser);
 
 CRUD ASSOS
 CREATE
-router.get('/createAsso', getCreateAssoPage);
 router.post('/createAsso', createAsso);
 
 READ
