@@ -12,7 +12,7 @@ const __dirname = path.dirname(__filename);
 
 export async function getCreateAssoPage(req: Request, res: Response): Promise<Response> {
     // prendre le fichier html
-    const vue = path.join(__dirname, './createAsso.html');
+    const vue = path.join(__dirname, '../../public/createAsso.html');
     const html = fs.readFileSync(vue, 'utf-8');
 
     // l'envoyer
@@ -21,7 +21,7 @@ export async function getCreateAssoPage(req: Request, res: Response): Promise<Re
 
 export async function getSignupPage(req: Request, res: Response): Promise<Response> {
     // prendre le fichier html
-    const vue = path.join(__dirname, './signup.html');
+    const vue = path.join(__dirname, '../../public/signup.html');
     const html = fs.readFileSync(vue, 'utf-8');
 
     // l'envoyer
@@ -30,7 +30,7 @@ export async function getSignupPage(req: Request, res: Response): Promise<Respon
 
 export async function getLoginPage(req: Request, res: Response): Promise<Response> {
     // prendre le fichier html
-    const vue = path.join(__dirname, './login.html');
+    const vue = path.join(__dirname, '../../public/login.html');
     const html = fs.readFileSync(vue, 'utf-8');
 
     // l'envoyer
@@ -39,7 +39,7 @@ export async function getLoginPage(req: Request, res: Response): Promise<Respons
 
 export async function getCreateEventPage(req: Request, res: Response): Promise<Response> {
     // prendre le fichier html
-    const vue = path.join(__dirname, './createEvent.html');
+    const vue = path.join(__dirname, '../../public/createEvent.html');
     const html = fs.readFileSync(vue, 'utf-8');
 
     // l'envoyer

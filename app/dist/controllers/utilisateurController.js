@@ -34,7 +34,6 @@ export async function showUsers(req, res) {
 export async function createUser(req, res) {
     const { nom, email } = req.body;
     console.log('Nouvel utilisateur reçu :', nom, email);
-    let e = email;
     const newUser = await Utilisateur.create(req.body);
     return res.status(201).json(newUser);
 }
