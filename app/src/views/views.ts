@@ -10,38 +10,18 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 
-export async function getCreateAssoPage(req: Request, res: Response): Promise<Response> {
-    // prendre le fichier html
-    const vue = path.join(__dirname, '../../public/createAsso.html');
-    const html = fs.readFileSync(vue, 'utf-8');
-
-    // l'envoyer
-    return res.send(html);
+export async function getCreateAssoPage(req: Request, res: Response): Promise<void> {
+    return res.render('createAsso');
 }
 
-export async function getSignupPage(req: Request, res: Response): Promise<Response> {
-    // prendre le fichier html
-    const vue = path.join(__dirname, '../../public/signup.html');
-    const html = fs.readFileSync(vue, 'utf-8');
-
-    // l'envoyer
-    return res.send(html);
+export async function getSignupPage(req: Request, res: Response): Promise<void> {
+    return res.render('createAsso');
 }
 
-export async function getLoginPage(req: Request, res: Response): Promise<Response> {
-    // prendre le fichier html
-    const vue = path.join(__dirname, '../../public/login.html');
-    const html = fs.readFileSync(vue, 'utf-8');
-
-    // l'envoyer
-    return res.send(html);
+export async function getLoginPage(req: Request, res: Response): Promise<void> {
+    return res.render('createAsso');
 }
 
-export async function getCreateEventPage(req: Request, res: Response): Promise<Response> {
-    // prendre le fichier html
-    const vue = path.join(__dirname, '../../public/createEvent.html');
-    const html = fs.readFileSync(vue, 'utf-8');
-
-    // l'envoyer
-    return res.send(html);
+export async function getCreateEventPage(req: Request, res: Response): Promise<void> {
+    return res.render('createAsso');
 }

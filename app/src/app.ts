@@ -56,4 +56,7 @@ app.listen(port, () => {
   console.log(`Serveur démarré sur http://localhost:${port}`); 
 }); 
 
+app.set('view engine', 'ejs');
+app.set('views', path.join(process.cwd(), 'views'));
+
 connectDB();

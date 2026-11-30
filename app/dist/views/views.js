@@ -4,11 +4,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 export async function getCreateAssoPage(req, res) {
-    // prendre le fichier html
-    const vue = path.join(__dirname, '../../public/createAsso.html');
-    const html = fs.readFileSync(vue, 'utf-8');
-    // l'envoyer
-    return res.send(html);
+    return res.render('createAsso');
 }
 export async function getSignupPage(req, res) {
     // prendre le fichier html
