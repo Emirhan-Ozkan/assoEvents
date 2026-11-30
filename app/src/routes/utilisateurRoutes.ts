@@ -1,17 +1,20 @@
 import { Router } from 'express'; 
 import { listerUtilisateurs, trouverUtilisateurParId, showUsers, createUser } from '../controllers/utilisateurController.js';
 import { validateForm } from '../validators/utilisateurValidators.js';
-import { getSignupPage, getCreateAssoPage, getLoginPage } from '../views/views.js';
+import { getSignupPage, getCreateAssoPage, getLoginPage, getCreateEventPage } from '../views/views.js';
 
 const router = Router();
+/*
 router.get('/utilisateurs', listerUtilisateurs);
 router.get('/utilisateurs/:id', trouverUtilisateurParId);
 router.get('/html', showUsers);
 router.post('/utilisateurs', validateForm, createUser);
+*/
 
 router.get('/signup', getSignupPage);
 router.get('/createAsso', getCreateAssoPage);
 router.get('/login', getLoginPage);
+router.get('/createEvent', getCreateEventPage);
 
 /* LISTE DES ROUTES ET EVENTUELS FONCTIONS A REALISER
 
@@ -51,7 +54,6 @@ router.delete('/asso/:id', deleteAsso);
 
 CRUD EVENTS
 CREATE
-router.get('/createEvent', getCreateEventPage);
 router.post('/createEvent', createEvent);
 
 READ

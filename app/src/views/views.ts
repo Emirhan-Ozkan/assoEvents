@@ -36,3 +36,12 @@ export async function getLoginPage(req: Request, res: Response): Promise<Respons
     // l'envoyer
     return res.send(html);
 }
+
+export async function getCreateEventPage(req: Request, res: Response): Promise<Response> {
+    // prendre le fichier html
+    const vue = path.join(__dirname, './createEvent.html');
+    const html = fs.readFileSync(vue, 'utf-8');
+
+    // l'envoyer
+    return res.send(html);
+}

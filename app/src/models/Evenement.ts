@@ -12,7 +12,7 @@ const eventSchema = new mongoose.Schema({
     lieu: {type : String, required : true},
     capacite: {type : Number, required : true},
     categorie: {type : String},
-    asso: {type : Number, required : true} // On récupère les assos par ID (24/11/26 à 17h24)
+    asso: {type : String, required : true} // On récupère les assos par ID (24/11/26 à 17h24)
 });
 
 const Evenement = mongoose.model('Event', eventSchema); 
