@@ -1,4 +1,4 @@
-const form = document.querySelector("#userForm");
+const form = document.querySelector("#assoForm");
 if (form) {
     form.addEventListener("submit", async (event) => {
         event.preventDefault(); // empêche le rechargement de la page

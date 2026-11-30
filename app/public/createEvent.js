@@ -1,4 +1,4 @@
-const form = document.querySelector("#userForm");
+const form = document.querySelector("#eventForm");
 if (form) {
     form.addEventListener("submit", async (event) => {
         event.preventDefault(); // empêche le rechargement de la page
@@ -23,7 +23,7 @@ if (form) {
         const capaciteInput = document.querySelector("#capacite");
         const categorieInput = document.querySelector("#categorie");
         const assoInput = document.querySelector("#asso");
-        if (!nomInput || !descriptionInput || !contactInput)
+        if (!titleInput || !descriptionInput || !dateInput || !lieuInput || !capaciteInput || !categorieInput || !assoInput)
             return;
         const title = titleInput.value;
         const description = descriptionInput.value;
@@ -31,11 +31,11 @@ if (form) {
         const lieu = lieuInput.value;
         const capacite = capaciteInput.value;
         const categorie = categorieInput.value;
-        const association = assoInput.value;
-        const response = await fetch("/createAsso", {
+        const asso = assoInput.value;
+        const response = await fetch("/createEvent", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ title, description, date, lieu, capacite, categorie, association })
+            body: JSON.stringify({ title, description, date, lieu, capacite, categorie, asso })
         });
         form.reset();
     });

@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { listerUtilisateurs, trouverUtilisateurParId, showUsers, createUser } from '../controllers/utilisateurController.js';
 import { validateForm } from '../validators/utilisateurValidators.js';
 import { getSignupPage, getCreateAssoPage, getLoginPage, getCreateEventPage } from '../views/views.js';
+import { createEvent } from "../controllers/evenementController.js";
 
 const router = Router();
 /*
@@ -15,6 +16,8 @@ router.get('/signup', getSignupPage);
 router.get('/createAsso', getCreateAssoPage);
 router.get('/login', getLoginPage);
 router.get('/createEvent', getCreateEventPage);
+
+router.post('/createEvent', createEvent);
 
 /* LISTE DES ROUTES ET EVENTUELS FONCTIONS A REALISER
 
@@ -53,8 +56,6 @@ router.delete('/asso/:id', deleteAsso);
 
 
 CRUD EVENTS
-CREATE
-router.post('/createEvent', createEvent);
 
 READ
 router.get('/event/:id', getEventByID);

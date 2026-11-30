@@ -15,13 +15,13 @@ export async function getCreateAssoPage(req: Request, res: Response): Promise<vo
 }
 
 export async function getSignupPage(req: Request, res: Response): Promise<void> {
-    return res.render('createAsso');
+    return res.render('signup');
 }
 
 export async function getLoginPage(req: Request, res: Response): Promise<void> {
-    return res.render('createAsso');
+    return res.render('login');
 }
 
 export async function getCreateEventPage(req: Request, res: Response): Promise<void> {
-    return res.render('createAsso');
+    return res.render('createEvent');
 }
