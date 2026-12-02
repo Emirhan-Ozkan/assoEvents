@@ -14,4 +14,34 @@ export async function createEvent(req, res) {
         return res.send(400);
     }
 }
+export async function updateEvent(req, res) {
+    try {
+        const event = await Evenement.findByIdAndUpdate(req.params.id, req.body);
+        if (!event) {
+            return res.status(404);
+        }
+        res.status(200);
+        res.redirect(303, `../event/${req.params.id}`);
+        return res;
+    }
+    catch (err) {
+        console.log(err);
+        return res.status(400);
+    }
+}
+export async function deleteEvent(req, res) {
+    try {
+        const event = await Evenement.findByIdAndDelete(req.params.id);
+        if (!event) {
+            return res.status(404);
+        }
+        res.status(200);
+        res.redirect(303, `/`);
+        return res;
+    }
+    catch (err) {
+        console.log(err);
+        return res.status(400);
+    }
+}
 //# sourceMappingURL=evenementController.js.map

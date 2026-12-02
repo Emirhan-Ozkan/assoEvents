@@ -1,8 +1,6 @@
 import { Router } from 'express'; 
-import { listerUtilisateurs, trouverUtilisateurParId, showUsers, createUser } from '../controllers/utilisateurController.js';
-import { validateForm } from '../validators/utilisateurValidators.js';
-import { getSignupPage, getCreateAssoPage, getLoginPage, getCreateEventPage } from '../views/views.js';
-import { createEvent } from "../controllers/evenementController.js";
+import { getSignupPage, getCreateAssoPage, getLoginPage, getCreateEventPage, showEvent, getUpdateEventPage } from '../views/views.js';
+import { createEvent, updateEvent, deleteEvent } from "../controllers/evenementController.js";
 
 const router = Router();
 /*
@@ -18,6 +16,10 @@ router.get('/login', getLoginPage);
 router.get('/createEvent', getCreateEventPage);
 
 router.post('/createEvent', createEvent);
+router.get('/event/:id', showEvent);
+router.get('/updateEvent/:id', getUpdateEventPage);
+router.put('/updateEvent/:id', updateEvent);
+router.delete('/event/:id', deleteEvent);
 
 /* LISTE DES ROUTES ET EVENTUELS FONCTIONS A REALISER
 
@@ -58,15 +60,8 @@ router.delete('/asso/:id', deleteAsso);
 CRUD EVENTS
 
 READ
-router.get('/event/:id', getEventByID);
-router.get('/', getEvents);
+router.get('/', getEvents); (à la fin)
 
-UPDATE
-router.get('/updateEvent', getUpdateEventPage);
-router.put('/updateEvent', updateEvent);
-
-DELETE
-router.delete('/event/:id', deleteEvent);
 
 
 CRUD INSCRIPTIONS

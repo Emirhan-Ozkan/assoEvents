@@ -1,5 +1,6 @@
 import { Request, Response } from 'express'; 
 import Utilisateur from '../models/utilisateur.js';
+import Evenement from '../models/evenement.js';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -24,4 +25,23 @@ export async function getLoginPage(req: Request, res: Response): Promise<void> {
 
 export async function getCreateEventPage(req: Request, res: Response): Promise<void> {
     return res.render('createEvent');
+}
+
+export async function showEvent(req: Request, res: Response): Promise<void> {
+    const event = await Evenement.findById(req.params.id);
+    const identifiant = req.params.id
+    if (!event) {
+        res.sendStatus(404);
+        return;
+    }
+    return res.render('event', { event, identifiant });
+}
+
+export async function getUpdateEventPage(req: Request, res: Response): Promise<void> {
+    const event = await Evenement.findById(req.params.id);
+    if (!event) {
+        res.sendStatus(404);
+        return;
+    }
+    return res.render('updateEvent', { event });
 }

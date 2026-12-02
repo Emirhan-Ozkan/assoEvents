@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { getSignupPage, getCreateAssoPage, getLoginPage, getCreateEventPage } from '../views/views.js';
-import { createEvent } from "../controllers/evenementController.js";
+import { getSignupPage, getCreateAssoPage, getLoginPage, getCreateEventPage, showEvent, getUpdateEventPage } from '../views/views.js';
+import { createEvent, updateEvent, deleteEvent } from "../controllers/evenementController.js";
 const router = Router();
 /*
 router.get('/utilisateurs', listerUtilisateurs);
@@ -13,6 +13,10 @@ router.get('/createAsso', getCreateAssoPage);
 router.get('/login', getLoginPage);
 router.get('/createEvent', getCreateEventPage);
 router.post('/createEvent', createEvent);
+router.get('/event/:id', showEvent);
+router.get('/updateEvent/:id', getUpdateEventPage);
+router.put('/updateEvent/:id', updateEvent);
+router.delete('/event/:id', deleteEvent);
 /* LISTE DES ROUTES ET EVENTUELS FONCTIONS A REALISER
 
 
@@ -52,15 +56,8 @@ router.delete('/asso/:id', deleteAsso);
 CRUD EVENTS
 
 READ
-router.get('/event/:id', getEventByID);
 router.get('/', getEvents);
 
-UPDATE
-router.get('/updateEvent', getUpdateEventPage);
-router.put('/updateEvent', updateEvent);
-
-DELETE
-router.delete('/event/:id', deleteEvent);
 
 
 CRUD INSCRIPTIONS

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script type="module" src="../public/updateEvent.js"></script>
+    <title>Users</title>
+</head>
+<body>
+    <h1>Créer un évènement : </h1>
+
+    <form id="eventForm">
+        <input type="text" id="title" name="title" value="<%= event.title %>" required>
+        <input type="text" id="description" name="description" value="<%= event.description %>" required>
+        <input type="date" id="date" name="date" value="<%= event.date %>"required>
+        <input type="text" id="lieu" name="lieu" value="<%= event.lieu %>" required>
+        <input type="number" id="capacite" name="capacite" value="<%= event.capacite %>" required>
+        <input type="text" id="categorie" name="categorie" value="<%= event.categorie %>" required>
+        <input type="text" id="asso" name="asso" value="<%= event.asso %>"required>
+        <button type="submit">Modifier</button>
+    </form>
+</body>
+</html>
