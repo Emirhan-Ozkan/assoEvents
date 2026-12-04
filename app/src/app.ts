@@ -24,6 +24,7 @@ function logger(req: Request, res: Response, next: NextFunction) {
 // 2e middleware : chronomètre 
 function timer(req: Request, res: Response, next: NextFunction) { 
   const start = Date.now(); 
+// res.on() permet d'agir quand la réponse est terminée 
   res.on('finish', () => { 
     const duration = Date.now() - start; 
     console.log(`→ Temps de traitement : ${duration} ms`); 
