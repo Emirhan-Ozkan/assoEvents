@@ -3,6 +3,9 @@ import router from "./routes/utilisateurRoutes.js";
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { connectDB } from './config/database.js';
+import cookieParser from 'cookie-parser';
+import authRouter from './routes/authRoutes.js';
+import { loadUser } from './middlewares/auth.js';
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -21,7 +24,6 @@ function logger(req: Request, res: Response, next: NextFunction) {
 // 2e middleware : chronomètre 
 function timer(req: Request, res: Response, next: NextFunction) { 
   const start = Date.now(); 
-  // res.on() permet d'agir quand la réponse est terminée 
   res.on('finish', () => { 
     const duration = Date.now() - start; 
     console.log(`→ Temps de traitement : ${duration} ms`); 
@@ -30,10 +32,14 @@ function timer(req: Request, res: Response, next: NextFunction) {
 } 
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(loadUser);
 // Activation des deux middleware globaux 
 app.use(logger); 
 app.use(timer); 
 app.use('/', router);
+app.use('/', authRouter);
 app.use('/public', express.static(path.join(__dirname, '../public')));
  
 // Route simple 

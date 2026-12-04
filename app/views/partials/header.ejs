@@ -1,0 +1,17 @@
+<link rel="stylesheet" href="/public/style.css">
+<nav>
+    <a href="/">Accueil</a>
+    <% if (locals.user) { %>
+        <span>Bonjour <%= user.name %></span>
+        <a href="/logout">Déconnexion</a>
+    <% } else { %>
+        <a href="/login">Connexion</a>
+        <a href="/signup">Inscription</a>
+    <% } %>
+</nav>
+<% if (locals.error) { %>
+    <p class="error"><%= error %></p>
+<% } %>
+<% if (locals.message) { %>
+    <p class="message"><%= message %></p>
+<% } %>
