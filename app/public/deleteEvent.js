@@ -24,7 +24,6 @@ if (deleteButton) {
         if (response.redirected) {
             window.location.href = response.url;
         }
-        form.reset();
     });
 }
 export {};

@@ -37,7 +37,10 @@ if (form) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ title, description, date, lieu, capacite, categorie, asso })
         });
-        form.reset();
+        if (response.ok) {
+            const newEvent = await response.json();
+            window.location.href = `/event/${newEvent._id}`;
+        }
     });
 }
 export {};

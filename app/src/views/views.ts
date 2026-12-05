@@ -1,6 +1,6 @@
 import { Request, Response } from 'express'; 
 import Utilisateur from '../models/utilisateur.js';
-import Evenement from '../models/evenement.js';
+import Evenement from '../models/Evenement.js';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
