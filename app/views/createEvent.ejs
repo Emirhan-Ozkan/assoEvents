@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="module" src="../public/createEvent.js"></script>
-    <title>Users</title>
+    <title>Créer un évènement</title>
 </head>
 <body>
     <h1>Créer un évènement : </h1>
@@ -14,9 +14,13 @@
         <input type="text" id="description" name="description" placeholder="Description" required>
         <input type="date" id="date" name="date" required>
         <input type="text" id="lieu" name="lieu" placeholder="Lieu" required>
-        <input type="number" id="capacite" name="capacite" placeholder="Capacite" required>
+        <input type="number" id="capacite" name="capacite" placeholder="Capacite" min="1" required>
         <input type="text" id="categorie" name="categorie" placeholder="Catégorie" required>
-        <input type="text" id="asso" name="asso" placeholder="Nom de l'association" required>
+        <select id="asso" name="asso" required>
+            <% assos.forEach(function(asso) { %>
+                <option value="<%= asso._id %>"><%= asso.nom %></option>
+            <% }) %>
+        </select>
         <button type="submit">Créer</button>
     </form>
 </body>
