@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Associations</title>
+</head>
+<body>
+    <%- include('partials/header') %>
+    <h1>Associations : </h1>
+
+    <% if (locals.user) { %>
+        <a href="/createAsso"><button>Créer une association</button></a>
+    <% } %>
+
+    <% if (assos.length === 0) { %>
+        <p>Aucune association pour le moment.</p>
+    <% } %>
+
+    <ul>
+        <% assos.forEach(function(asso) { %>
+            <li>
+                <a href="/asso/<%= asso._id %>"><%= asso.nom %></a>
+                <% if (asso.statut === 'inactive') { %>(inactive)<% } %>
+            </li>
+        <% }) %>
+    </ul>
+</body>
+</html>

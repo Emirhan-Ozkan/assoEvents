@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= asso.nom %></title>
+</head>
+<body>
+    <%- include('partials/header') %>
+    <h1><%= asso.nom %></h1>
+
+    <% if (asso.logo) { %>
+        <img src="<%= asso.logo %>" alt="Logo" width="150">
+    <% } %>
+    <p><%= asso.description %></p>
+    <p>Contact : <%= asso.contact %></p>
+    <p>Statut : <%= asso.statut %></p>
+
+    <% if (locals.user) { %>
+        <a href="/updateAsso/<%= asso._id %>"><button>Modifier</button></a>
+        <form method="POST" action="/asso/<%= asso._id %>/statut">
+            <button type="submit"><%= asso.statut === 'active' ? 'Désactiver' : 'Activer' %></button>
+        </form>
+        <form method="POST" action="/asso/<%= asso._id %>/delete" onsubmit="return confirm('Supprimer cette association ?')">
+            <button type="submit">Supprimer</button>
+        </form>
+    <% } %>
+
+    <h2>Évènements : </h2>
+    <% if (events.length === 0) { %>
+        <p>Aucun évènement prévu.</p>
+    <% } %>
+    <ul>
+        <% events.forEach(function(event) { %>
+            <li><a href="/event/<%= event._id %>"><%= event.title %></a> - <%= event.date.toLocaleDateString('fr-FR') %></li>
+        <% }) %>
+    </ul>
+</body>
+</html>

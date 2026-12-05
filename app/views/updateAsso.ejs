@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier une association</title>
+</head>
+<body>
+    <%- include('partials/header') %>
+    <h1>Modifier l'association : </h1>
+
+    <form method="POST" action="/updateAsso/<%= asso._id %>">
+        <input type="text" name="nom" value="<%= asso.nom %>" required>
+        <input type="text" name="description" value="<%= asso.description %>" required>
+        <input type="text" name="contact" value="<%= asso.contact %>" required>
+        <input type="url" name="logo" value="<%= asso.logo %>" placeholder="Lien du logo (optionnel)">
+        <button type="submit">Modifier</button>
+    </form>
+</body>
+</html>
