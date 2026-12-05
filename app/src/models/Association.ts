@@ -1,5 +1,4 @@
 import mongoose from 'mongoose';
-import { title } from 'node:process';
 
 
 /* Jules (24/11/26) */
@@ -9,9 +8,9 @@ const assoSchema = new mongoose.Schema({
     nom: {type : String, required : true},
     description: {type : String, required : true},
     contact: {type : String, required : true},
-    logo: {type : Image},
-    statut: {type : String}
+    logo: {type : String},
+    statut: {type : String, enum : ['active', 'inactive'], default : 'active'}
 });
 
-const Association = mongoose.model('Asso', assoSchema); 
+const Association = mongoose.model('Asso', assoSchema);
 export default Association;

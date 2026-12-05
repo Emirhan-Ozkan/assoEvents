@@ -3,24 +3,24 @@ declare const Association: mongoose.Model<{
     description: string;
     nom: string;
     contact: string;
-    logo?: {} | null;
-    statut?: string | null;
+    statut: "active" | "inactive";
+    logo?: string | null;
 }, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
     description: string;
     nom: string;
     contact: string;
-    logo?: {} | null;
-    statut?: string | null;
+    statut: "active" | "inactive";
+    logo?: string | null;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     description: string;
     nom: string;
     contact: string;
-    logo?: {} | null;
-    statut?: string | null;
+    statut: "active" | "inactive";
+    logo?: string | null;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -31,22 +31,22 @@ declare const Association: mongoose.Model<{
     description: string;
     nom: string;
     contact: string;
-    logo?: {} | null;
-    statut?: string | null;
+    statut: "active" | "inactive";
+    logo?: string | null;
 }, mongoose.Document<unknown, {}, {
     description: string;
     nom: string;
     contact: string;
-    logo?: {} | null;
-    statut?: string | null;
+    statut: "active" | "inactive";
+    logo?: string | null;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     description: string;
     nom: string;
     contact: string;
-    logo?: {} | null;
-    statut?: string | null;
+    statut: "active" | "inactive";
+    logo?: string | null;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -57,8 +57,8 @@ declare const Association: mongoose.Model<{
     description: string;
     nom: string;
     contact: string;
-    logo?: {} | null;
-    statut?: string | null;
+    statut: "active" | "inactive";
+    logo?: string | null;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -67,8 +67,8 @@ declare const Association: mongoose.Model<{
     description: string;
     nom: string;
     contact: string;
-    logo?: {} | null;
-    statut?: string | null;
+    statut: "active" | "inactive";
+    logo?: string | null;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -77,4 +77,4 @@ declare const Association: mongoose.Model<{
     _id: mongoose.Types.ObjectId;
 }>>;
 export default Association;
-//# sourceMappingURL=association.d.ts.map
+//# sourceMappingURL=Association.d.ts.map

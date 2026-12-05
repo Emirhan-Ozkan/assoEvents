@@ -4,12 +4,13 @@ import mongoose from 'mongoose';
 const eventSchema = new mongoose.Schema({
     title: { type: String, required: true },
     description: { type: String, required: true },
-    date: { type: Date },
+    date: { type: Date, required: true },
     lieu: { type: String, required: true },
-    capacite: { type: Number, required: true },
+    capacite: { type: Number, required: true, min: 1 },
     categorie: { type: String },
-    asso: { type: String, required: true } // On récupère les assos par ID (24/11/26 à 17h24)
+    asso: { type: mongoose.Schema.Types.ObjectId, ref: 'Asso', required: true }, // On récupère les assos par ID (24/11/26 à 17h24)
+    publie: { type: Boolean, default: false }
 });
 const Evenement = mongoose.model('Event', eventSchema);
 export default Evenement;
-//# sourceMappingURL=evenement.js.map
+//# sourceMappingURL=Evenement.js.map

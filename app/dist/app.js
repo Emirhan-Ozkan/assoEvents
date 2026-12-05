@@ -3,6 +3,10 @@ import router from "./routes/utilisateurRoutes.js";
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { connectDB } from './config/database.js';
+import cookieParser from 'cookie-parser';
+import authRouter from './routes/authRoutes.js';
+import { loadUser } from './middlewares/auth.js';
+import assoRouter from './routes/associationRoutes.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const app = express();
@@ -24,10 +28,15 @@ function timer(req, res, next) {
     next();
 }
 app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
+app.use(loadUser);
 // Activation des deux middleware globaux 
 app.use(logger);
 app.use(timer);
 app.use('/', router);
+app.use('/', authRouter);
+app.use('/', assoRouter);
 app.use('/public', express.static(path.join(__dirname, '../public')));
 // Route simple 
 app.get('/', (req, res) => {
@@ -35,12 +44,15 @@ app.get('/', (req, res) => {
 });
 // 404
 app.use((req, res) => {
-    res.status(404).send("Page non trouvée");
+    res.status(404).render('error', { error: "Page non trouvée" });
 });
 // Middleware d'erreurs
 app.use((err, req, res, next) => {
     console.error(err.message);
-    res.status(500).json({ message: 'Erreur interne du serveur' });
+    if (err.name === 'CastError') {
+        return res.status(404).render('error', { error: 'Élément introuvable' });
+    }
+    res.status(500).render('error', { error: 'Erreur interne du serveur' });
 });
 app.listen(port, () => {
     console.log(`Serveur démarré sur http://localhost:${port}`);

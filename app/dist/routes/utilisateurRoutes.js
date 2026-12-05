@@ -56,7 +56,7 @@ router.delete('/asso/:id', deleteAsso);
 CRUD EVENTS
 
 READ
-router.get('/', getEvents);
+router.get('/', getEvents); (à la fin)
 
 
 
