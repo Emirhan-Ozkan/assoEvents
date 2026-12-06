@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import Evenement from '../models/Evenement.js';
+import Association from '../models/Association.js';
 
 export async function createEvent(req: Request, res: Response): Promise<Response>  {
     try {
@@ -42,4 +43,32 @@ export async function deleteEvent(req: Request, res: Response): Promise<Response
         console.log(err);
         return res.sendStatus(400);
     }
+}
+
+export async function listEvents(req: Request, res: Response) {
+    const { q, categorie, asso } = req.query;
+    const assos = await Association.find({ statut: 'active' }).sort({ nom: 1 });
+    const filtre: any = { publie: true, asso: { $in: assos.map((a) => a._id) } };
+    if (q) {
+        filtre.title = { $regex: String(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), $options: 'i' };
+    }
+    if (categorie) {
+        filtre.categorie = String(categorie);
+    }
+    if (asso) {
+        filtre.asso = String(asso);
+    }
+    const events = await Evenement.find(filtre).populate('asso').sort({ date: 1 });
+    const categories = await Evenement.distinct('categorie', { publie: true });
+    res.render('events', { events, assos, categories, q, categorie, asso });
+}
+
+export async function togglePublish(req: Request, res: Response) {
+    const event = await Evenement.findById(req.params.id);
+    if (!event) {
+        return res.status(404).render('error', { error: 'Évènement introuvable' });
+    }
+    event.publie = !event.publie;
+    await event.save();
+    res.redirect(`/event/${event._id}`);
 }
