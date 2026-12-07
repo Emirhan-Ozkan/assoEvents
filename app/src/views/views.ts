@@ -28,19 +28,13 @@ export async function getCreateEventPage(req: Request, res: Response): Promise<v
 }
 
 export async function showEvent(req: Request, res: Response): Promise<void> {
-    const event = await Evenement.findById(req.params.id).populate<{ asso: any }>('asso');
+    const event = await Evenement.findById(req.params.id).populate('asso');
     const identifiant = req.params.id
     if (!event) {
         res.sendStatus(404);
         return;
     }
-    const user = res.locals.user;
-    const canManage = user && (user.role === 'admin' || (event.asso && String(user.asso) === String(event.asso._id)));
-    if (!event.publie && !canManage) {
-        res.status(404).render('error', { error: 'Évènement introuvable' });
-        return;
-    }
-    return res.render('event', { event, identifiant, canManage });
+    return res.render('event', { event, identifiant });
 }
 
 export async function getUpdateEventPage(req: Request, res: Response): Promise<void> {

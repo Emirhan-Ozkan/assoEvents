@@ -8,7 +8,6 @@ import authRouter from './routes/authRoutes.js';
 import { loadUser } from './middlewares/auth.js';
 import assoRouter from './routes/associationRoutes.js';
 import adminRouter from './routes/adminRoutes.js';
-import eventRouter from './routes/evenementRoutes.js';
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -45,9 +44,13 @@ app.use(timer);
 app.use('/', router);
 app.use('/', authRouter);
 app.use('/', assoRouter);
-app.use('/', eventRouter);
 app.use('/admin', adminRouter);
 app.use('/public', express.static(path.join(__dirname, '../public')));
+ 
+// Route simple 
+app.get('/', (req: Request, res: Response) => {
+  res.send("Salut");
+});
  
 // 404
 app.use((req, res) => { 

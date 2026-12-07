@@ -9,7 +9,7 @@
     <%- include('partials/header') %>
     <h1>Associations : </h1>
 
-    <% if (locals.user) { %>
+    <% if (locals.user && user.role === 'admin') { %>
         <a href="/createAsso"><button>Créer une association</button></a>
     <% } %>
 

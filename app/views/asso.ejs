@@ -16,8 +16,10 @@
     <p>Contact : <%= asso.contact %></p>
     <p>Statut : <%= asso.statut %></p>
 
-    <% if (locals.user) { %>
+    <% if (locals.user && (user.role === 'admin' || String(user.asso) === String(asso._id))) { %>
         <a href="/updateAsso/<%= asso._id %>"><button>Modifier</button></a>
+    <% } %>
+    <% if (locals.user && user.role === 'admin') { %>
         <form method="POST" action="/asso/<%= asso._id %>/statut">
             <button type="submit"><%= asso.statut === 'active' ? 'Désactiver' : 'Activer' %></button>
         </form>

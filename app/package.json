@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "nodemon --watch src --watch views --ext ts,ejs --exec \"tsc && node dist/app.js\"",
     "build": "tsc",
-    "start": "node dist/app.js"
+    "start": "node dist/app.js",
+    "seed": "tsc && node dist/seed.js"
   },
   "keywords": [],
   "author": "",
