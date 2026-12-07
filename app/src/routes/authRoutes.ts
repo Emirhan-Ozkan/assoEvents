@@ -1,6 +1,7 @@
 import { Router } from 'express';
-import { signup, login, logout, getForgotPage, forgotPassword, getResetPage, resetPassword } from '../controllers/authController.js';
+import { signup, login, logout, forgotPassword, resetPassword } from '../controllers/authController.js';
 import { validateSignup, validateLogin, validateForgot, validateReset } from '../validators/authValidators.js';
+import { getForgotPage, getResetPage } from '../views/views.js';
 
 const authRouter = Router();
 

@@ -37,10 +37,6 @@ export function logout(req: Request, res: Response) {
     res.redirect('/login');
 }
 
-export function getForgotPage(req: Request, res: Response) {
-    res.render('forgotpassword');
-}
-
 export async function forgotPassword(req: Request, res: Response) {
     const user = await Utilisateur.findOne({ email: req.body.email });
     if (user) {
@@ -53,14 +49,6 @@ export async function forgotPassword(req: Request, res: Response) {
     else {
         res.render('forgotpassword', { error: `Cet utilisateur n'existe pas` });
     }
-}
-
-export async function getResetPage(req: Request, res: Response) {
-    const user = await Utilisateur.findOne({ resetToken: String(req.params.token), resetExpire: { $gt: new Date() } });
-    if (!user) {
-        return res.render('resetpassword', { error: 'Lien invalide ou expiré' });
-    }
-    res.render('resetpassword', { token: String(req.params.token) });
 }
 
 export async function resetPassword(req: Request, res: Response) {

@@ -1,6 +1,7 @@
 import { Router } from 'express';
-import { listUsers, updateUserRole, deleteUser, dashboard } from '../controllers/adminController.js';
+import { updateUserRole, deleteUser } from '../controllers/adminController.js';
 import { hasRole } from '../middlewares/auth.js';
+import { listUsers, dashboard } from '../views/views.js';
 
 const adminRouter = Router();
 

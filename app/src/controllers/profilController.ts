@@ -3,11 +3,6 @@ import bcrypt from 'bcryptjs';
 import Utilisateur from '../models/utilisateur.js';
 import Inscription from '../models/Inscription.js';
 
-export async function getProfil(req: Request, res: Response) {
-    const user = await Utilisateur.findById(res.locals.user._id).populate('asso');
-    res.render('profil', { profil: user });
-}
-
 export async function updateProfil(req: Request, res: Response) {
     const { name, email, password } = req.body;
     const user = res.locals.user;

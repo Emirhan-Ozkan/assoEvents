@@ -1,6 +1,7 @@
 import { Router } from 'express';
-import { listAssos, showAsso, createAsso, getUpdateAssoPage, updateAsso, toggleAsso, deleteAsso } from '../controllers/associationController.js';
+import { createAsso, updateAsso, toggleAsso, deleteAsso } from '../controllers/associationController.js';
 import { hasRole, canManageAsso } from '../middlewares/auth.js';
+import { listAssos, showAsso, getUpdateAssoPage } from '../views/views.js';
 
 const assoRouter = Router();
 

@@ -1,7 +1,8 @@
 import { Router } from 'express';
-import { getProfil, updateProfil, deleteProfil } from '../controllers/profilController.js';
+import { updateProfil, deleteProfil } from '../controllers/profilController.js';
 import { validateProfil } from '../validators/profilValidators.js';
 import { isLoggedIn } from '../middlewares/auth.js';
+import { getProfil } from '../views/views.js';
 
 const profilRouter = Router();
 
