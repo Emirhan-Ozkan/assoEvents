@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Back-office</title>
+</head>
+<body>
+    <%- include('partials/header') %>
+    <h1>Back-office : </h1>
+
+    <div class="actions">
+        <a href="/createEvent"><button>Créer un évènement</button></a>
+        <% if (user.role === 'admin') { %>
+            <a href="/createAsso"><button>Créer une association</button></a>
+            <a href="/admin/users"><button>Gérer les utilisateurs</button></a>
+        <% } %>
+    </div>
+
+    <h2>Associations : </h2>
+    <table>
+        <tr>
+            <th>Nom</th>
+            <th>Contact</th>
+            <th>Statut</th>
+            <th></th>
+        </tr>
+        <% assos.forEach(function(asso) { %>
+            <tr>
+                <td><a href="/asso/<%= asso._id %>"><%= asso.nom %></a></td>
+                <td><%= asso.contact %></td>
+                <td><%= asso.statut %></td>
+                <td><a href="/updateAsso/<%= asso._id %>">Modifier</a></td>
+            </tr>
+        <% }) %>
+    </table>
+
+    <h2>Évènements : </h2>
+    <table>
+        <tr>
+            <th>Titre</th>
+            <th>Date</th>
+            <th>Association</th>
+            <th>Publié</th>
+            <th>Inscrits</th>
+            <th></th>
+        </tr>
+        <% events.forEach(function(event) { %>
+            <tr>
+                <td><a href="/event/<%= event._id %>"><%= event.title %></a></td>
+                <td><%= event.date.toLocaleDateString('fr-FR') %></td>
+                <td><%= event.asso ? event.asso.nom : '' %></td>
+                <td><%= event.publie ? 'Oui' : 'Non' %></td>
+                <td><%= nbInscrits[String(event._id)] %> / <%= event.capacite %></td>
+                <td>
+                    <a href="/updateEvent/<%= event._id %>">Modifier</a>
+                    <a href="/event/<%= event._id %>/inscrits">Inscrits</a>
+                </td>
+            </tr>
+        <% }) %>
+    </table>
+</body>
+</html>
