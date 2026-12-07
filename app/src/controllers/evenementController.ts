@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import Evenement from '../models/Evenement.js';
 import Association from '../models/Association.js';
+import Inscription from '../models/Inscription.js';
 
 export async function createEvent(req: Request, res: Response): Promise<Response>  {
     try {
@@ -36,6 +37,7 @@ export async function deleteEvent(req: Request, res: Response): Promise<Response
         if (!event) {
             return res.sendStatus(404);
         }
+        await Inscription.deleteMany({ event: event._id });
         res.redirect(303, `/`);
         return res;
     }
