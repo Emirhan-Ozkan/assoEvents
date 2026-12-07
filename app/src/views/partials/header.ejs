@@ -10,7 +10,7 @@
         <% if (user.role === 'admin') { %>
             <a href="/admin/users">Utilisateurs</a>
         <% } %>
-        <span>Bonjour <%= user.name %></span>
+        <a href="/profil">Mon profil (<%= user.name %>)</a>
         <a href="/logout">Déconnexion</a>
     <% } else { %>
         <a href="/login">Connexion</a>
