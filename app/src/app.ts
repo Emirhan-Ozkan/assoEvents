@@ -10,6 +10,7 @@ import assoRouter from './routes/associationRoutes.js';
 import adminRouter from './routes/adminRoutes.js';
 import eventRouter from './routes/evenementRoutes.js';
 import inscriptionRouter from './routes/inscriptionRoutes.js';
+import profilRouter from './routes/profilRoutes.js';
 
 
 const __filename = fileURLToPath(import.meta.url);
@@ -48,6 +49,7 @@ app.use('/', authRouter);
 app.use('/', assoRouter);
 app.use('/', eventRouter);
 app.use('/', inscriptionRouter);
+app.use('/', profilRouter);
 app.use('/admin', adminRouter);
 app.use('/public', express.static(path.join(__dirname, '../public')));
  
