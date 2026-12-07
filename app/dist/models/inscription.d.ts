@@ -1,22 +1,22 @@
 import mongoose from 'mongoose';
 declare const Inscription: mongoose.Model<{
-    date: NativeDate;
-    event: mongoose.Types.ObjectId;
     user: mongoose.Types.ObjectId;
+    event: mongoose.Types.ObjectId;
+    date: NativeDate;
     statut: string;
 }, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
-    date: NativeDate;
-    event: mongoose.Types.ObjectId;
     user: mongoose.Types.ObjectId;
+    event: mongoose.Types.ObjectId;
+    date: NativeDate;
     statut: string;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
-    date: NativeDate;
-    event: mongoose.Types.ObjectId;
     user: mongoose.Types.ObjectId;
+    event: mongoose.Types.ObjectId;
+    date: NativeDate;
     statut: string;
 } & {
     _id: mongoose.Types.ObjectId;
@@ -25,21 +25,21 @@ declare const Inscription: mongoose.Model<{
 }, "id"> & mongoose.HydratedDocumentOverrides<{
     id: string;
 }>, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
-    date: NativeDate;
-    event: mongoose.Types.ObjectId;
     user: mongoose.Types.ObjectId;
+    event: mongoose.Types.ObjectId;
+    date: NativeDate;
     statut: string;
 }, mongoose.Document<unknown, {}, {
-    date: NativeDate;
-    event: mongoose.Types.ObjectId;
     user: mongoose.Types.ObjectId;
+    event: mongoose.Types.ObjectId;
+    date: NativeDate;
     statut: string;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
-    date: NativeDate;
-    event: mongoose.Types.ObjectId;
     user: mongoose.Types.ObjectId;
+    event: mongoose.Types.ObjectId;
+    date: NativeDate;
     statut: string;
 } & {
     _id: mongoose.Types.ObjectId;
@@ -48,18 +48,18 @@ declare const Inscription: mongoose.Model<{
 }, "id"> & mongoose.HydratedDocumentOverrides<{
     id: string;
 }>, unknown, {
-    date: NativeDate;
-    event: mongoose.Types.ObjectId;
     user: mongoose.Types.ObjectId;
+    event: mongoose.Types.ObjectId;
+    date: NativeDate;
     statut: string;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
     __v: number;
 }>, {
-    date: NativeDate;
-    event: mongoose.Types.ObjectId;
     user: mongoose.Types.ObjectId;
+    event: mongoose.Types.ObjectId;
+    date: NativeDate;
     statut: string;
 } & {
     _id: mongoose.Types.ObjectId;

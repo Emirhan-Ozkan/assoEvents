@@ -1,35 +1,35 @@
 import mongoose from 'mongoose';
 declare const Evenement: mongoose.Model<{
-    date: NativeDate;
-    asso: mongoose.Types.ObjectId;
-    description: string;
     title: string;
+    description: string;
+    date: NativeDate;
     lieu: string;
     capacite: number;
-    publie: boolean;
     categorie?: string | null;
+    asso: mongoose.Types.ObjectId;
+    publie: boolean;
 }, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
-    date: NativeDate;
-    asso: mongoose.Types.ObjectId;
-    description: string;
     title: string;
+    description: string;
+    date: NativeDate;
     lieu: string;
     capacite: number;
-    publie: boolean;
     categorie?: string | null;
+    asso: mongoose.Types.ObjectId;
+    publie: boolean;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
-    date: NativeDate;
-    asso: mongoose.Types.ObjectId;
-    description: string;
     title: string;
+    description: string;
+    date: NativeDate;
     lieu: string;
     capacite: number;
-    publie: boolean;
     categorie?: string | null;
+    asso: mongoose.Types.ObjectId;
+    publie: boolean;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -37,34 +37,34 @@ declare const Evenement: mongoose.Model<{
 }, "id"> & mongoose.HydratedDocumentOverrides<{
     id: string;
 }>, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
-    date: NativeDate;
-    asso: mongoose.Types.ObjectId;
-    description: string;
     title: string;
+    description: string;
+    date: NativeDate;
     lieu: string;
     capacite: number;
-    publie: boolean;
     categorie?: string | null;
+    asso: mongoose.Types.ObjectId;
+    publie: boolean;
 }, mongoose.Document<unknown, {}, {
-    date: NativeDate;
-    asso: mongoose.Types.ObjectId;
-    description: string;
     title: string;
+    description: string;
+    date: NativeDate;
     lieu: string;
     capacite: number;
-    publie: boolean;
     categorie?: string | null;
+    asso: mongoose.Types.ObjectId;
+    publie: boolean;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
-    date: NativeDate;
-    asso: mongoose.Types.ObjectId;
-    description: string;
     title: string;
+    description: string;
+    date: NativeDate;
     lieu: string;
     capacite: number;
-    publie: boolean;
     categorie?: string | null;
+    asso: mongoose.Types.ObjectId;
+    publie: boolean;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -72,27 +72,27 @@ declare const Evenement: mongoose.Model<{
 }, "id"> & mongoose.HydratedDocumentOverrides<{
     id: string;
 }>, unknown, {
-    date: NativeDate;
-    asso: mongoose.Types.ObjectId;
-    description: string;
     title: string;
+    description: string;
+    date: NativeDate;
     lieu: string;
     capacite: number;
-    publie: boolean;
     categorie?: string | null;
+    asso: mongoose.Types.ObjectId;
+    publie: boolean;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
     __v: number;
 }>, {
-    date: NativeDate;
-    asso: mongoose.Types.ObjectId;
-    description: string;
     title: string;
+    description: string;
+    date: NativeDate;
     lieu: string;
     capacite: number;
-    publie: boolean;
     categorie?: string | null;
+    asso: mongoose.Types.ObjectId;
+    publie: boolean;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {

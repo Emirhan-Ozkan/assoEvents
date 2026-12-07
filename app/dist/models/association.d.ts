@@ -1,26 +1,26 @@
 import mongoose from 'mongoose';
 declare const Association: mongoose.Model<{
-    description: string;
     nom: string;
+    description: string;
     contact: string;
-    statut: "active" | "inactive";
     logo?: string | null;
+    statut: "active" | "inactive";
 }, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
-    description: string;
     nom: string;
+    description: string;
     contact: string;
-    statut: "active" | "inactive";
     logo?: string | null;
+    statut: "active" | "inactive";
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
-    description: string;
     nom: string;
+    description: string;
     contact: string;
-    statut: "active" | "inactive";
     logo?: string | null;
+    statut: "active" | "inactive";
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -28,25 +28,25 @@ declare const Association: mongoose.Model<{
 }, "id"> & mongoose.HydratedDocumentOverrides<{
     id: string;
 }>, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
-    description: string;
     nom: string;
+    description: string;
     contact: string;
-    statut: "active" | "inactive";
     logo?: string | null;
+    statut: "active" | "inactive";
 }, mongoose.Document<unknown, {}, {
-    description: string;
     nom: string;
+    description: string;
     contact: string;
-    statut: "active" | "inactive";
     logo?: string | null;
+    statut: "active" | "inactive";
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
-    description: string;
     nom: string;
+    description: string;
     contact: string;
-    statut: "active" | "inactive";
     logo?: string | null;
+    statut: "active" | "inactive";
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -54,21 +54,21 @@ declare const Association: mongoose.Model<{
 }, "id"> & mongoose.HydratedDocumentOverrides<{
     id: string;
 }>, unknown, {
-    description: string;
     nom: string;
+    description: string;
     contact: string;
-    statut: "active" | "inactive";
     logo?: string | null;
+    statut: "active" | "inactive";
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
     __v: number;
 }>, {
-    description: string;
     nom: string;
+    description: string;
     contact: string;
-    statut: "active" | "inactive";
     logo?: string | null;
+    statut: "active" | "inactive";
 } & {
     _id: mongoose.Types.ObjectId;
 } & {

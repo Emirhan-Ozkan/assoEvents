@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { getSignupPage, getCreateAssoPage, getLoginPage, getCreateEventPage, showEvent, getUpdateEventPage } from '../views/views.js';
 import { createEvent, updateEvent, deleteEvent } from "../controllers/evenementController.js";
+import { hasRole, canCreateEvent, canManageEvent } from "../middlewares/auth.js";
 const router = Router();
 /*
 router.get('/utilisateurs', listerUtilisateurs);
@@ -9,14 +10,14 @@ router.get('/html', showUsers);
 router.post('/utilisateurs', validateForm, createUser);
 */
 router.get('/signup', getSignupPage);
-router.get('/createAsso', getCreateAssoPage);
+router.get('/createAsso', hasRole('admin'), getCreateAssoPage);
 router.get('/login', getLoginPage);
-router.get('/createEvent', getCreateEventPage);
-router.post('/createEvent', createEvent);
+router.get('/createEvent', canCreateEvent, getCreateEventPage);
+router.post('/createEvent', canCreateEvent, createEvent);
 router.get('/event/:id', showEvent);
-router.get('/updateEvent/:id', getUpdateEventPage);
-router.put('/updateEvent/:id', updateEvent);
-router.delete('/event/:id', deleteEvent);
+router.get('/updateEvent/:id', canManageEvent, getUpdateEventPage);
+router.put('/updateEvent/:id', canManageEvent, updateEvent);
+router.delete('/event/:id', canManageEvent, deleteEvent);
 /* LISTE DES ROUTES ET EVENTUELS FONCTIONS A REALISER
 
 
