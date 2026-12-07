@@ -48,8 +48,11 @@ export async function forgotPassword(req: Request, res: Response) {
         user.resetExpire = new Date(Date.now() + 15 * 60 * 1000);
         await user.save();
         console.log(`Lien de réinitialisation pour ${user.email} : http://localhost:3000/reset-password/${user.resetToken}`);
+        res.render('forgotpassword', { message: `Si cet email existe, un lien de réinitialisation a été envoyé. Voici le lien : http://localhost:3000/reset-password/${user.resetToken}` });
     }
-    res.render('forgotpassword', { message: 'Si cet email existe, un lien de réinitialisation a été envoyé.' });
+    else {
+        res.render('forgotpassword', { error: `Cet utilisateur n'existe pas` });
+    }
 }
 
 export async function getResetPage(req: Request, res: Response) {

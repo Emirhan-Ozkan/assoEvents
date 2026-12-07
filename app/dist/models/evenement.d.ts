@@ -1,35 +1,35 @@
 import mongoose from 'mongoose';
 declare const Evenement: mongoose.Model<{
     title: string;
-    description: string;
     date: NativeDate;
+    description: string;
     lieu: string;
     capacite: number;
-    categorie?: string | null;
     asso: mongoose.Types.ObjectId;
     publie: boolean;
+    categorie?: string | null;
 }, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
     title: string;
-    description: string;
     date: NativeDate;
+    description: string;
     lieu: string;
     capacite: number;
-    categorie?: string | null;
     asso: mongoose.Types.ObjectId;
     publie: boolean;
+    categorie?: string | null;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     title: string;
-    description: string;
     date: NativeDate;
+    description: string;
     lieu: string;
     capacite: number;
-    categorie?: string | null;
     asso: mongoose.Types.ObjectId;
     publie: boolean;
+    categorie?: string | null;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -38,33 +38,33 @@ declare const Evenement: mongoose.Model<{
     id: string;
 }>, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
     title: string;
-    description: string;
     date: NativeDate;
+    description: string;
     lieu: string;
     capacite: number;
-    categorie?: string | null;
     asso: mongoose.Types.ObjectId;
     publie: boolean;
+    categorie?: string | null;
 }, mongoose.Document<unknown, {}, {
     title: string;
-    description: string;
     date: NativeDate;
+    description: string;
     lieu: string;
     capacite: number;
-    categorie?: string | null;
     asso: mongoose.Types.ObjectId;
     publie: boolean;
+    categorie?: string | null;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     title: string;
-    description: string;
     date: NativeDate;
+    description: string;
     lieu: string;
     capacite: number;
-    categorie?: string | null;
     asso: mongoose.Types.ObjectId;
     publie: boolean;
+    categorie?: string | null;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -73,26 +73,26 @@ declare const Evenement: mongoose.Model<{
     id: string;
 }>, unknown, {
     title: string;
-    description: string;
     date: NativeDate;
+    description: string;
     lieu: string;
     capacite: number;
-    categorie?: string | null;
     asso: mongoose.Types.ObjectId;
     publie: boolean;
+    categorie?: string | null;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
     __v: number;
 }>, {
     title: string;
-    description: string;
     date: NativeDate;
+    description: string;
     lieu: string;
     capacite: number;
-    categorie?: string | null;
     asso: mongoose.Types.ObjectId;
     publie: boolean;
+    categorie?: string | null;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {

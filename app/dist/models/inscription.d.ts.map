@@ -1,1 +1,1 @@
-{"version":3,"file":"Inscription.d.ts","sourceRoot":"","sources":["../../src/models/Inscription.ts"],"names":[],"mappings":"AAAA,OAAO,QAAQ,MAAM,UAAU,CAAC;AAahC,QAAA,MAAM,WAAW;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;GAAmC,CAAC;eACtC,WAAW"}
+{"version":3,"file":"Inscription.d.ts","sourceRoot":"","sources":["../../src/models/Inscription.ts"],"names":[],"mappings":"AAAA,OAAO,QAAQ,MAAM,UAAU,CAAC;AAahC,QAAA,MAAM,WAAW;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;GAAmC,CAAC;AACrD,eAAe,WAAW,CAAC"}
