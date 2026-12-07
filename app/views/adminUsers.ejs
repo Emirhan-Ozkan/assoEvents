@@ -14,6 +14,7 @@
             <th>Nom</th>
             <th>Email</th>
             <th>Rôle</th>
+            <th></th>
         </tr>
         <% users.forEach(function(u) { %>
             <tr>
@@ -33,6 +34,11 @@
                             <% }) %>
                         </select>
                         <button type="submit">Enregistrer</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="POST" action="/admin/users/<%= u._id %>/delete" class="inline" onsubmit="return confirm('Supprimer cet utilisateur ?')">
+                        <button type="submit">Supprimer</button>
                     </form>
                 </td>
             </tr>

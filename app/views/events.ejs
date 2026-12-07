@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Évènements</title>
+</head>
+<body>
+    <%- include('partials/header') %>
+    <h1>Évènements à venir : </h1>
+
+    <form method="GET" action="/" class="inline">
+        <input type="text" name="q" placeholder="Rechercher un titre" value="<%= q || '' %>">
+        <select name="categorie">
+            <option value="">Toutes les catégories</option>
+            <% categories.forEach(function(c) { %>
+                <option value="<%= c %>" <%= c === categorie ? 'selected' : '' %>><%= c %></option>
+            <% }) %>
+        </select>
+        <select name="asso">
+            <option value="">Toutes les associations</option>
+            <% assos.forEach(function(a) { %>
+                <option value="<%= a._id %>" <%= String(a._id) === asso ? 'selected' : '' %>><%= a.nom %></option>
+            <% }) %>
+        </select>
+        <button type="submit">Filtrer</button>
+    </form>
+
+    <% if (events.length === 0) { %>
+        <p>Aucun évènement trouvé.</p>
+    <% } %>
+
+    <% events.forEach(function(event) { %>
+        <div class="card">
+            <h3><a href="/event/<%= event._id %>"><%= event.title %></a></h3>
+            <p><%= event.date.toLocaleDateString('fr-FR') %> - <%= event.lieu %></p>
+            <p><%= event.categorie %> | <%= event.asso ? event.asso.nom : '' %></p>
+        </div>
+    <% }) %>
+</body>
+</html>

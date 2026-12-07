@@ -7,6 +7,7 @@
     <title><%= event.title %></title>
 </head>
 <body>
+    <%- include('partials/header') %>
     <h1>Evenement : </h1>
     <div>
     <p>
@@ -19,8 +20,28 @@
         <%= event.asso ? event.asso.nom : '' %><br>
     </p>
     </div>
+    <p>Places restantes : <%= event.capacite - nbInscrits %> / <%= event.capacite %></p>
+    <% if (!locals.user) { %>
+        <p><a href="/login">Connectez-vous</a> pour vous inscrire.</p>
+    <% } else if (inscription) { %>
+        <p>Vous êtes inscrit à cet évènement.</p>
+        <form method="POST" action="/inscription/<%= inscription._id %>/delete">
+            <button type="submit">Annuler mon inscription</button>
+        </form>
+    <% } else if (event.publie && nbInscrits < event.capacite) { %>
+        <form method="POST" action="/event/<%= identifiant %>/inscription">
+            <button type="submit">S'inscrire</button>
+        </form>
+    <% } else if (event.publie) { %>
+        <p>Cet évènement est complet.</p>
+    <% } %>
     <br>
-    <% if (locals.user && (user.role === 'admin' || (event.asso && String(user.asso) === String(event.asso._id)))) { %>
+    <% if (canManage) { %>
+        <a href="/event/<%= identifiant %>/inscrits"><button>Voir les inscrits</button></a>
+        <p>Statut : <%= event.publie ? 'Publié' : 'Non publié' %></p>
+        <form method="POST" action="/event/<%= identifiant %>/publier">
+            <button type="submit"><%= event.publie ? 'Dépublier' : 'Publier' %></button>
+        </form>
         <a href="/updateEvent/<%= identifiant %>"><button>Modifier</button></a>
         <button id="deleteButton">Supprimer</button>
     <% } %>
