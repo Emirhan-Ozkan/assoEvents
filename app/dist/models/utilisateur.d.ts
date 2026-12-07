@@ -3,33 +3,33 @@ declare const Utilisateur: mongoose.Model<{
     name: string;
     email: string;
     password: string;
-    role: "etudiant" | "responsable" | "admin";
-    createdAt: NativeDate;
+    role: "admin" | "etudiant" | "responsable";
     asso?: mongoose.Types.ObjectId | null;
     resetToken?: string | null;
     resetExpire?: NativeDate | null;
+    createdAt: NativeDate;
 }, {}, {}, {
     id: string;
 }, mongoose.Document<unknown, {}, {
     name: string;
     email: string;
     password: string;
-    role: "etudiant" | "responsable" | "admin";
-    createdAt: NativeDate;
+    role: "admin" | "etudiant" | "responsable";
     asso?: mongoose.Types.ObjectId | null;
     resetToken?: string | null;
     resetExpire?: NativeDate | null;
+    createdAt: NativeDate;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     name: string;
     email: string;
     password: string;
-    role: "etudiant" | "responsable" | "admin";
-    createdAt: NativeDate;
+    role: "admin" | "etudiant" | "responsable";
     asso?: mongoose.Types.ObjectId | null;
     resetToken?: string | null;
     resetExpire?: NativeDate | null;
+    createdAt: NativeDate;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -40,31 +40,31 @@ declare const Utilisateur: mongoose.Model<{
     name: string;
     email: string;
     password: string;
-    role: "etudiant" | "responsable" | "admin";
-    createdAt: NativeDate;
+    role: "admin" | "etudiant" | "responsable";
     asso?: mongoose.Types.ObjectId | null;
     resetToken?: string | null;
     resetExpire?: NativeDate | null;
+    createdAt: NativeDate;
 }, mongoose.Document<unknown, {}, {
     name: string;
     email: string;
     password: string;
-    role: "etudiant" | "responsable" | "admin";
-    createdAt: NativeDate;
+    role: "admin" | "etudiant" | "responsable";
     asso?: mongoose.Types.ObjectId | null;
     resetToken?: string | null;
     resetExpire?: NativeDate | null;
+    createdAt: NativeDate;
 }, {
     id: string;
 }, mongoose.DefaultSchemaOptions> & Omit<{
     name: string;
     email: string;
     password: string;
-    role: "etudiant" | "responsable" | "admin";
-    createdAt: NativeDate;
+    role: "admin" | "etudiant" | "responsable";
     asso?: mongoose.Types.ObjectId | null;
     resetToken?: string | null;
     resetExpire?: NativeDate | null;
+    createdAt: NativeDate;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -75,11 +75,11 @@ declare const Utilisateur: mongoose.Model<{
     name: string;
     email: string;
     password: string;
-    role: "etudiant" | "responsable" | "admin";
-    createdAt: NativeDate;
+    role: "admin" | "etudiant" | "responsable";
     asso?: mongoose.Types.ObjectId | null;
     resetToken?: string | null;
     resetExpire?: NativeDate | null;
+    createdAt: NativeDate;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
@@ -88,11 +88,11 @@ declare const Utilisateur: mongoose.Model<{
     name: string;
     email: string;
     password: string;
-    role: "etudiant" | "responsable" | "admin";
-    createdAt: NativeDate;
+    role: "admin" | "etudiant" | "responsable";
     asso?: mongoose.Types.ObjectId | null;
     resetToken?: string | null;
     resetExpire?: NativeDate | null;
+    createdAt: NativeDate;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {

@@ -7,6 +7,10 @@ import cookieParser from 'cookie-parser';
 import authRouter from './routes/authRoutes.js';
 import { loadUser } from './middlewares/auth.js';
 import assoRouter from './routes/associationRoutes.js';
+import adminRouter from './routes/adminRoutes.js';
+import eventRouter from './routes/evenementRoutes.js';
+import inscriptionRouter from './routes/inscriptionRoutes.js';
+import profilRouter from './routes/profilRoutes.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const app = express();
@@ -37,11 +41,11 @@ app.use(timer);
 app.use('/', router);
 app.use('/', authRouter);
 app.use('/', assoRouter);
+app.use('/', eventRouter);
+app.use('/', inscriptionRouter);
+app.use('/', profilRouter);
+app.use('/admin', adminRouter);
 app.use('/public', express.static(path.join(__dirname, '../public')));
-// Route simple 
-app.get('/', (req, res) => {
-    res.send("Salut");
-});
 // 404
 app.use((req, res) => {
     res.status(404).render('error', { error: "Page non trouvée" });
