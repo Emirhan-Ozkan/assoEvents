@@ -58,3 +58,20 @@ form.inline {
     max-width: none;
     margin: 0;
 }
+
+.card {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.actions form {
+    margin: 0;
+}
