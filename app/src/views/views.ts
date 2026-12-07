@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import Evenement from '../models/Evenement.js';
 import Association from '../models/Association.js';
+import Inscription from '../models/Inscription.js';
 
 
 export async function getCreateAssoPage(req: Request, res: Response): Promise<void> {
@@ -28,13 +29,21 @@ export async function getCreateEventPage(req: Request, res: Response): Promise<v
 }
 
 export async function showEvent(req: Request, res: Response): Promise<void> {
-    const event = await Evenement.findById(req.params.id).populate('asso');
+    const event = await Evenement.findById(req.params.id).populate<{ asso: any }>('asso');
     const identifiant = req.params.id
     if (!event) {
         res.sendStatus(404);
         return;
     }
-    return res.render('event', { event, identifiant });
+    const user = res.locals.user;
+    const canManage = user && (user.role === 'admin' || (event.asso && String(user.asso) === String(event.asso._id)));
+    if (!event.publie && !canManage) {
+        res.status(404).render('error', { error: 'Évènement introuvable' });
+        return;
+    }
+    const nbInscrits = await Inscription.countDocuments({ event: event._id });
+    const inscription = user ? await Inscription.findOne({ user: user._id, event: event._id }) : null;
+    return res.render('event', { event, identifiant, canManage, nbInscrits, inscription });
 }
 
 export async function getUpdateEventPage(req: Request, res: Response): Promise<void> {
