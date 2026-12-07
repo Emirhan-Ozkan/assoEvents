@@ -1,5 +1,7 @@
 import { Router } from 'express'; 
-import { getSignupPage, getCreateAssoPage, getLoginPage, getCreateEventPage } from '../views/views.js';
+import { getSignupPage, getLoginPage} from '../views/authViews.js';
+import { getCreateEventPage } from '../views/evenementViews.js'
+import { getCreateAssoPage } from '../views/associationViews.js'
 
 const router = Router();
 /*

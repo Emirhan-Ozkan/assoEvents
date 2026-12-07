@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { inscrire, annuler } from '../controllers/inscriptionController.js';
 import { isLoggedIn, canManageEvent } from '../middlewares/auth.js';
-import { mesInscriptions, listeInscrits } from '../views/views.js'; 
+import { mesInscriptions, listeInscrits } from '../views/inscriptionViews.js'; 
 
 const inscriptionRouter = Router();
 

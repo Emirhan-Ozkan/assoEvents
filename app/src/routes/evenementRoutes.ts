@@ -1,9 +1,8 @@
 import { Router } from 'express';
 import { togglePublish } from '../controllers/evenementController.js';
 import { canManageEvent } from '../middlewares/auth.js';
-import { listEvents } from '../views/views.js';
 import { createEvent, updateEvent, deleteEvent } from "../controllers/evenementController.js";
-import { showEvent, getUpdateEventPage } from '../views/views.js';
+import { showEvent, getUpdateEventPage, listEvents } from '../views/evenementViews.js';
 
 const eventRouter = Router();
 
