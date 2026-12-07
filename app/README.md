@@ -2,6 +2,7 @@ PROJET ASSOEVENTS
 
 Le projet utilise un modèle MVC en node.js, fonctionne avec TypeScript transpilé en JavaScript.
 
+Avant de lancer le programme, il est essentiel d'installer les packages suivants ainsi que leurs types si besoin:
 PACKAGES:
 
 typescript: langage TypeScript
@@ -12,8 +13,14 @@ express-validator: module Express.js avec validateurs de saisie (ici nom et emai
 ejs: Vues EJS, pour avoir des sites dynamiques sans utiliser Javascript
 mongodb/mongoose: Bases de données
 bcryptjs: Hashage/Vérification de mots de passes
-cookieparser: Lecture des cookies
+cookie-parser: Lecture des cookies
 jsonwebtoken: cookies pour l'authentification
+
+TYPES:
+@types/cookie-parser
+@types/express
+@types/jsonwebtoken
+@types/node
 
 
 LA STRUCTURE MODEL VIEW CONTROLLER :
